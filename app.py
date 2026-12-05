@@ -11,7 +11,7 @@ from flask_cors import CORS
 
 app = Flask(__name__)
 
-CORS(app, supports_credentials=True)
+CORS(app, origins=["https://wanna-bunk-frontend.onrender.com"], supports_credentials=True)
 
 def calculate_percentage(Attended,total):
         percentage=(Attended/total)*100
@@ -22,6 +22,7 @@ def calculate_percentage(Attended,total):
             percentage=math.floor(percentage)
         return percentage
 global username
+
 @app.route("/login",methods=["POST"])
 def login():
 
