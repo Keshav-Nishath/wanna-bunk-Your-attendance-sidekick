@@ -29,7 +29,6 @@ def attendance(user,pws):
         sub_tables=pd.read_html(StringIO(subject_response.text))
 
         subjects=sub_tables[0]
-        print(subjects)
         attendance=pd.DataFrame(subjects[["Subject","Attendance (%)"]])
         # print(attendance.shape)
         attendance_json=[]
