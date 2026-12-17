@@ -38,7 +38,7 @@ def attendance(user,pws):
             print(attendance)
             attended_text,remaining = attendance_text.split("/")
             total_text = remaining.split("(")[0]
-
+            print(attendance_text,total_text)
             Attended = int(attended_text)
             total = int(total_text)
             if total == 0:
