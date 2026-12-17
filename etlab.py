@@ -35,7 +35,7 @@ def attendance(user,pws):
         for i in attendance.itertuples():
             # print(i[2],len(i[2]))
             attendance_text = i[2]
-
+            print(attendance_text)
             attended_text,remaining = attendance_text.split("/")
             total_text = remaining.split("(")[0]
 
