@@ -35,18 +35,21 @@ def attendance(user,pws):
         for i in attendance.itertuples():
             # print(i[2],len(i[2]))
             attendance_text = i[2]
-            print(attendance_text)
+            print(attendance)
             attended_text,remaining = attendance_text.split("/")
             total_text = remaining.split("(")[0]
 
             Attended = int(attended_text)
             total = int(total_text)
-            precentage=(Attended/total)*100
-            decimal=precentage%1
-            if decimal>0.5:
-                precentage=math.ceil(precentage)
+            if total == 0:
+                precentage = None
             else:
-                precentage=math.floor(precentage)
+                precentage = (Attended / total) * 100
+                decimal=precentage%1
+                if decimal>0.5:
+                    precentage=math.ceil(precentage)
+                else:
+                    precentage=math.floor(precentage)
             dict={"subject":i[1],
              "attended":Attended,
              "total_classes":total,
